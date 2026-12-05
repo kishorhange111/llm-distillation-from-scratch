@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-SYSTEM = "Please reason step by step, and put your final answer within \boxed{}."
+SYSTEM = "Please reason step by step, and put your final answer within \\boxed{}."
 
 
 def messages(question):
@@ -21,4 +21,4 @@ def gold_target(solution: str) -> str:
     becomes a boxed answer."""
     body, _, ans = solution.partition("####")
     body = re.sub(r"<<[^>]*>>", "", body).strip()
-    return f"{body}\nThe answer is \boxed{{{ans.strip().replace(',', '')}}}."
+    return f"{body}\nThe answer is \\boxed{{{ans.strip().replace(',', '')}}}."

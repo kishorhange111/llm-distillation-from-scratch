@@ -138,5 +138,13 @@ def test_scored_logits_align_predictions_with_their_targets_under_left_padding()
 def test_gold_target_strips_calculator_annotations():
     sol = "She sold 48/2 = <<48/2=24>>24 clips.\n#### 1,072"
     t = gold_target(sol)
-    assert "<<" not in t and t.endswith("\boxed{1072}.") and extract(t) == "1072"
+    assert "<<" not in t and t.endswith("\\boxed{1072}.") and extract(t) == "1072"
     assert gold_answer(sol) == "1072"
+
+
+def test_prompt_and_targets_contain_a_literal_backslash_boxed():
+    from distill.data import SYSTEM
+
+    bs = chr(92)
+    assert bs + "boxed{}" in SYSTEM and chr(8) not in SYSTEM
+    assert bs + "boxed{5}" in gold_target("x" + chr(10) + "#### 5")
