@@ -100,6 +100,7 @@ def main(argv=None):
     tok = AutoTokenizer.from_pretrained(a.student)
     tok.padding_side = "left"
     student = AutoModelForCausalLM.from_pretrained(a.student, torch_dtype=torch.float32).to(dev)
+    student.gradient_checkpointing_enable()  # checkpointing applies in train mode only
     teacher = None
     if kind != "ce":
         teacher = AutoModelForCausalLM.from_pretrained(a.teacher, torch_dtype=torch.bfloat16)
@@ -133,7 +134,7 @@ def main(argv=None):
             student.eval()
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                 seq = student.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0,
-                                       top_k=0, max_new_tokens=a.max_new,
+                                       top_k=0, max_new_tokens=a.max_new, use_cache=True,
                                        pad_token_id=tok.pad_token_id)  # fmt: skip
             student.train()
             gen = seq[:, enc.input_ids.shape[1] :]
