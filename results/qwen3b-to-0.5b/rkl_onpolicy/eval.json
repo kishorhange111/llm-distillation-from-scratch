@@ -1,0 +1,9 @@
+{
+ "model": "/content/out/distill/arms/rkl_onpolicy/model",
+ "split": "test",
+ "n": 1319,
+ "accuracy": 0.5360121304018196,
+ "finished": 0.9264594389689158,
+ "boxed": 0.934040940106141,
+ "mean_tokens": 324.58756633813493
+}

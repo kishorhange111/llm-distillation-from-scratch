@@ -1,0 +1,16 @@
+{
+ "arm": "fkl",
+ "student": "Qwen/Qwen2.5-0.5B-Instruct",
+ "teacher": "Qwen/Qwen2.5-3B-Instruct",
+ "teacher_data": "/content/out/distill/teacher",
+ "out": "/content/out/distill/arms",
+ "steps": 300,
+ "batch": 16,
+ "micro": 2,
+ "lr": 1e-05,
+ "warmup": 10,
+ "beta": 0.5,
+ "max_len": 768,
+ "max_new": 384,
+ "seed": 0
+}

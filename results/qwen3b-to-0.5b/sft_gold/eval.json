@@ -1,0 +1,9 @@
+{
+ "model": "/content/out/distill/arms/sft_gold/model",
+ "split": "test",
+ "n": 1319,
+ "accuracy": 0.3525398028809704,
+ "finished": 0.976497346474602,
+ "boxed": 0.976497346474602,
+ "mean_tokens": 99.82714177407126
+}
