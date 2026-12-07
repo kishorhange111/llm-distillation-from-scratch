@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "split": "test",
+ "n": 1319,
+ "accuracy": 0.8529188779378317,
+ "finished": 0.9620924943138741,
+ "boxed": 0.9658832448824868,
+ "mean_tokens": 316.434420015163
+}

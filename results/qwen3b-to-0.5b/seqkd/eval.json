@@ -1,0 +1,9 @@
+{
+ "model": "/content/out/distill/arms/seqkd/model",
+ "split": "test",
+ "n": 1319,
+ "accuracy": 0.4920394238059136,
+ "finished": 0.9461713419257013,
+ "boxed": 0.9499620924943138,
+ "mean_tokens": 315.23426838514024
+}

@@ -1,0 +1,9 @@
+{
+ "model": "/content/out/distill/arms/fkl/model",
+ "split": "test",
+ "n": 1319,
+ "accuracy": 0.5072024260803639,
+ "finished": 0.9454131918119788,
+ "boxed": 0.9492039423805914,
+ "mean_tokens": 314.40257771038665
+}
